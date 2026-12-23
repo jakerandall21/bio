@@ -22,6 +22,8 @@ Open http://localhost:3000 and run `npm test` from another terminal. To test a d
 - Search runs locally in the browser. Open it with the magnifying glass, Command-K, Control-K or the slash key. Use the arrow keys to move through links and Escape to close.
 - The original headshot, Inter variable font and font license are stored locally. The generated skiing scene and JR monogram were created for this design.
 
-## Vercel
+## Publishing
 
-Choose the Next.js framework preset with this directory as the project root. Use the default Next.js build and output settings. No environment variables or database are required. The canonical URLs, sitemap and robots file target jakerandall.bio. Before replacing the live site, compare the preview with the original source and the project's redirects, analytics and domain settings. Those settings are outside this source package.
+Push or merge changes to `main` in [jakerandall21/bio](https://github.com/jakerandall21/bio). Vercel builds the site and automatically publishes successful builds to [jakerandall.bio](https://jakerandall.bio/). If a build fails, the previous version stays live. Check the Vercel status on the GitHub commit for details.
+
+The Vercel project is `jake-randall-bio`. It uses the Next.js preset with the repository root and default build settings. The site needs no environment variables or database.
