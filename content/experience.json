@@ -26,7 +26,8 @@
           "title": "Capital markets research for founders and investors",
           "description": "Produced public-market reports for private-market decisions, reaching more than 2,000 readers."
         }
-      ]
+      ],
+      "id": "sapphire-ventures"
     },
     {
       "name": "Tritium Partners",
@@ -54,7 +55,8 @@
           "title": "Rolling out a market research platform",
           "description": "Negotiated and rolled out a market-intelligence platform that reached 25% employee usage."
         }
-      ]
+      ],
+      "id": "tritium-partners"
     },
     {
       "name": "EY-Parthenon",
@@ -82,7 +84,8 @@
           "title": "Sales strategy for electric vehicle charging",
           "description": "Analyzed commercial fleet demand and identified priority EV charging customers."
         }
-      ]
+      ],
+      "id": "ey-parthenon"
     },
     {
       "name": "Monitor Deloitte",
@@ -106,7 +109,8 @@
           "title": "Demand for film studios in London and Atlanta",
           "description": "Forecast regional supply and demand, identifying London and Atlanta as priority markets."
         }
-      ]
+      ],
+      "id": "monitor-deloitte"
     }
   ],
   "earlier": [

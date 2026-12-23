@@ -9,7 +9,7 @@ export const metadata = {
 
 export default function Work() {
   return (
-    <div className="interior">
+    <div className="frame interior">
       <div className="work-lead">
         <div>
           <h1>Work</h1>
@@ -19,16 +19,17 @@ export default function Work() {
         <img className="portrait" src="/assets/headshot-960.webp" alt="Jake Randall" width="960" height="1200" />
       </div>
       <section aria-labelledby="jobs">
-        <h2 id="jobs" className="section-label">Experience</h2>
+        <h2 id="jobs" className="section-title">Experience</h2>
+        {/* A direct fragment link lets the browser open its disclosure before React loads. */}
         {jobs.map(job => (
-          <details key={job.name} className="job">
+          <details key={job.name} className="job" suppressHydrationWarning>
             <summary>
               <span className="job-title">{job.name}</span>
               <span className="role">{job.role}</span>
               <span className="dates">{job.dates}</span>
               <span className="plus" aria-hidden="true"/>
             </summary>
-            <div className="job-copy">
+            <div className="job-copy" id={job.id}>
               <p>{job.description}</p>
               <ul>
                 {job.examples.map(example => (
@@ -60,7 +61,7 @@ export default function Work() {
         </details>
       </section>
       <section aria-labelledby="civic">
-        <h2 className="section-label" id="civic">In Austin</h2>
+        <h2 className="section-title" id="civic">In Austin</h2>
         {civic.map(item => (
           <a className="story" href={item.url} key={item.name} target="_blank" rel="noopener noreferrer">
             <div>

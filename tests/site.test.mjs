@@ -10,6 +10,11 @@ async function read(path) {
   return response.text()
 }
 
+async function main(path) {
+  const html = await read(path)
+  return html.match(/<main\b[^>]*>(.*?)<\/main>/s)[1]
+}
+
 test('all public pages are rendered with accessible navigation', async () => {
   for (const path of ['/', '/work', '/writing']) {
     const html = await read(path)
@@ -23,12 +28,16 @@ test('all public pages are rendered with accessible navigation', async () => {
   }
 })
 
-test('published projects are links and private projects have no outbound link', async () => {
-  const home = await read('/')
+test('the project index is alphabetical and only public projects have links', async () => {
+  const home = await main('/')
   const projects = data('projects')
-  const rows = home.match(/<li>.*?<\/li>/gs)
+  const section = home.match(/<section [^>]*id="projects"[^>]*>(.*?)<\/section>/s)[1]
+  const rows = section.match(/<li>.*?<\/li>/gs)
   assert.equal(rows.length, projects.length)
-  assert.equal(new Set(projects.map(p => p.name)).size, projects.length)
+  const names = projects.map(p => p.name)
+  assert.equal(new Set(names).size, projects.length)
+  assert.deepEqual(names, [...names].sort((a, b) => a.localeCompare(b, 'en')))
+  for (const name of ['Atlas', 'Impasta', 'Node', 'Scripture', 'Tacit']) assert.ok(names.includes(name))
   projects.forEach(({ name, url, description, action, private: isPrivate }, i) => {
     assert.ok(rows[i].includes('<h3>' + name + '</h3>'))
     assert.ok(description && rows[i].includes(description))
@@ -46,15 +55,31 @@ test('published projects are links and private projects have no outbound link', 
   })
 })
 
-test('all five essays and civic organizations remain reachable', async () => {
-  const writing = await read('/writing')
+test('all seven essays are linked in order from both the homepage and writing page', async () => {
   const essays = data('essays')
-  assert.ok(essays.length >= 5)
-  for (const essay of essays) assert.ok(writing.includes('href="' + essay.url + '"'))
-  const work = await read('/work')
+  assert.ok(essays.length >= 7)
+  const urls = essays.map(e => e.url)
+  assert.equal(new Set(urls).size, urls.length)
+  for (const path of ['/', '/writing']) {
+    const html = await main(path)
+    const links = [...html.matchAll(/href="(https:\/\/jakerandall\.substack\.com\/p\/[^"]+)"/g)]
+    assert.deepEqual(links.map(match => match[1]), urls)
+    for (const essay of essays) {
+      assert.ok(html.includes(essay.title))
+      assert.ok(html.includes(essay.date))
+      if (path === '/writing') assert.ok(html.includes(essay.subtitle))
+    }
+  }
+})
+
+test('search destinations for work and civic organizations are available', async () => {
+  const work = await main('/work')
   const { jobs, civic } = data('experience')
   for (const org of civic) assert.ok(work.includes('href="' + org.url + '"'))
-  for (const job of jobs) assert.ok(work.includes(job.name))
+  for (const job of jobs) {
+    assert.ok(work.includes(job.name))
+    assert.ok(work.includes('id="' + job.id + '"'))
+  }
 })
 
 test('robots and sitemap point to the production domain', async () => {

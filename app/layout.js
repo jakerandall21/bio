@@ -13,8 +13,8 @@ export const metadata = {
     title: 'Jake Randall',
     description,
     siteName: 'Jake Randall',
-    images: [{ url: '/assets/ridge.webp', width: 1860, height: 846,
-      alt: 'A skier in a red jacket below a mountain ridge' }],
+    images: [{ url: '/assets/descent.webp', width: 2172, height: 724,
+      alt: 'A skier in red descending into the clouds' }],
   },
   twitter: { card: 'summary_large_image' },
 }
@@ -23,15 +23,14 @@ export default function Layout({ children }) {
   return (
     <html lang="en">
       <head>
-        <link rel="preload" href="/assets/serif.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
-        <link rel="preload" href="/assets/geist.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
       </head>
       <body>
         <a href="#main-content" className="skip">Skip to content</a>
-        <div className="frame">
+        <div className="site">
           <Header />
           <main id="main-content">{children}</main>
-          <footer>
+          <footer className="frame">
             <a className="email" href={'mailto:' + email}>{email}</a>
             <div>
               <a href={linkedIn}>LinkedIn</a>

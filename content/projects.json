@@ -1,32 +1,32 @@
 [
   {
     "name": "Atlas",
-    "description": "A platform for exploring fundraising data.",
+    "description": "Fundraising data platform",
     "url": null,
     "private": true
   },
   {
     "name": "Impasta",
-    "description": "A bluffing game for 3–12 friends.",
+    "description": "Bluffing game for 3–12 friends",
     "url": "https://impasta-playtest.simplelodge258.chatgpt.site/",
     "action": "Play"
   },
   {
     "name": "Node",
-    "description": "A job search tool built around your network.",
+    "description": "Job search through your network",
     "url": null,
     "private": true
   },
   {
-    "name": "Tacit",
-    "description": "AI-led customer interviews for investors.",
-    "url": "https://tacit.simplelodge258.chatgpt.site/",
-    "action": "Explore"
-  },
-  {
     "name": "Scripture",
-    "description": "An illustrated Bible reader.",
+    "description": "Illustrated Bible reader",
     "url": "https://scripture.simplelodge258.chatgpt.site/",
     "action": "Read"
+  },
+  {
+    "name": "Tacit",
+    "description": "AI customer interviews for investors",
+    "url": "https://tacit.simplelodge258.chatgpt.site/",
+    "action": "Explore"
   }
 ]

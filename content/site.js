@@ -8,3 +8,4 @@ export const pages = [
   { path: '/work', label: 'Work' },
   { path: '/writing', label: 'Writing' },
 ]
+export const substack = 'https://jakerandall.substack.com/'

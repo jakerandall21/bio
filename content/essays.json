@@ -1,37 +1,51 @@
 [
   {
+    "title": "Convergence 5: Agentic Commerce",
+    "url": "https://jakerandall.substack.com/p/convergence-5-agentic-commerce",
+    "date": "Nov 20, 2026",
+    "subject": "Commerce",
+    "subtitle": "E-commerce won shopping people enjoy. Agents may come for the rest."
+  },
+  {
+    "title": "Conviction 1: Investing in the Dead",
+    "url": "https://jakerandall.substack.com/p/conviction-1-investing-in-the-dead",
+    "date": "Sep 17, 2026",
+    "subject": "Investing",
+    "subtitle": "Most think Uber is doomed, I think not"
+  },
+  {
     "title": "Convergence 4: Children Yearn for the Mines",
     "url": "https://jakerandall.substack.com/p/convergence-4-children-yearn-for",
     "date": "Sep 4, 2026",
     "subject": "AI Infrastructure",
-    "summary": "The case for responsible data-center development weighs resource use and labor disruption against AI's potential benefits."
+    "subtitle": "Data center fears are founded on false premises and foolishness."
   },
   {
-    "title": "Convergence 3: Intelligence Is Not Enough",
+    "title": "Convergence 3: Intelligence is Not Enough",
     "url": "https://jakerandall.substack.com/p/intelligence-is-not-enough",
     "date": "Jun 24, 2026",
     "subject": "Enterprise AI",
-    "summary": "Anthropic's enterprise position depends more on product design than on a durable model advantage."
+    "subtitle": "Frontier AI models are all brilliant, yet Anthropic keeps winning."
   },
   {
-    "title": "Spiritual Pollution",
+    "title": "Community 1: Spiritual Pollution",
     "url": "https://jakerandall.substack.com/p/spiritual-pollution",
-    "date": "Mar 10, 2026",
+    "date": "Mar 11, 2026",
     "subject": "Institutions And Society",
-    "summary": "Mass shootings weaken trust and public participation beyond the immediate violence. A serious response must address violent intent and access to weapons."
+    "subtitle": "How Mass Shootings De-Socialize a Nation and What We Can Do About It"
   },
   {
     "title": "Convergence 2: Socrates vs. Mao",
     "url": "https://jakerandall.substack.com/p/convergence-2-socrates-vs-mao",
     "date": "May 30, 2025",
     "subject": "AI And Education",
-    "summary": "AI could widen access to individual instruction or make personalized control easier. Openness and accountability will determine which result is more likely."
+    "subtitle": "Education in the Age of AI"
   },
   {
-    "title": "Convergence 1: Michelangelo, HAL-9000, A Burning Monk, And Run Clubs",
+    "title": "Convergence 1: Michelangelo, HAL-9000, a Burning Monk, and Run Clubs",
     "url": "https://jakerandall.substack.com/p/convergence-1-michelangelo-hal-9000",
     "date": "Apr 24, 2025",
     "subject": "Technology And Human Connection",
-    "summary": "AI cannot replace expression rooted in mortality and lived experience. Digital products can also help rebuild communities that earlier products weakened."
+    "subtitle": "A newsletter discussing the convergence of man and machine."
   }
 ]

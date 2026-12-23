@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useRef, useState } from 'react'
+import { Search } from './search'
 import { pages, calendar, email, linkedIn } from '../content/site'
 
 function Signature() {
@@ -35,11 +36,6 @@ function Contact() {
           setMessage('')
           dialog.current.showModal()
         }}>
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-          strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <rect x="2" y="4.5" width="20" height="15" rx="3"/>
-          <path d="m3 6 8 6a1.65 1.65 0 0 0 2 0l8-6"/>
-        </svg>
         Contact
       </a>
       <dialog ref={dialog} aria-labelledby="contact-title" onClick={event => {
@@ -74,16 +70,17 @@ function Contact() {
 export function Header() {
   const path = usePathname()
   return (
-    <header className="top">
+    <header className="top frame">
       <Link href="/" className="monogram" aria-label="Jake Randall home"><Signature /></Link>
       <nav aria-label="Main">
         {pages.map(item => (
-          <Link key={item.path} href={item.path} aria-current={path === item.path ? 'page' : undefined}>
+          <Link key={item.path} href={item.path === '/' ? '/#projects' : item.path} aria-current={path === item.path ? 'page' : undefined}>
             {item.label}
           </Link>
         ))}
       </nav>
       <Contact />
+      <Search />
     </header>
   )
 }

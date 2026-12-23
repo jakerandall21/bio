@@ -1,24 +1,25 @@
 import essays from '../../content/essays.json'
+import { substack } from '../../content/site'
 import { External } from '../../components/marks'
 
 export const metadata = {
   title: 'Writing',
-  description: 'Essays by Jake Randall on enterprise AI, infrastructure and public life.',
+  description: 'Jake Randall’s essays on technology, investing and public life.',
   alternates: { canonical: '/writing' },
 }
 
 export default function Writing() {
   return (
-    <div className="interior writing">
+    <div className="frame interior writing">
       <h1>Writing</h1>
-      <p className="deck">Essays on technology and public life.</p>
+      <p className="deck">I write about technology, investing, and public life on <a href={substack}>Convergence</a>.</p>
       <section aria-label="Published essays">
         {essays.map(essay => (
           <a className="story" key={essay.url} href={essay.url} target="_blank" rel="noopener noreferrer">
             <time>{essay.date}</time>
             <div>
               <h2>{essay.title}</h2>
-              <p>{essay.summary}</p>
+              <p>{essay.subtitle}</p>
             </div>
             <External />
           </a>
