@@ -1,0 +1,156 @@
+{
+  "jobs": [
+    {
+      "name": "Sapphire Ventures",
+      "role": "Senior Associate, Strategy, Research & Capital Markets",
+      "dates": "Nov 2025 – Present",
+      "description": "$10B+ venture firm investing in enterprise technology.",
+      "examples": [
+        {
+          "title": "Pricing an AI checkout platform",
+          "description": "Evaluated pricing options for management, which adopted a hybrid consumption model."
+        },
+        {
+          "title": "Portfolio strategy for $100M–$150M in public equities",
+          "description": "Modeled performance across valuation scenarios to support position-sizing decisions for a public software portfolio."
+        },
+        {
+          "title": "Investing in power for data centers",
+          "description": "Compared data-center power demand with available supply and capital to inform a dedicated investment strategy."
+        },
+        {
+          "title": "Executive workshops on AI in investing",
+          "description": "Led executive workshops on AI investment workflows that informed vendor selection strategy and agentic product development decisions."
+        },
+        {
+          "title": "Capital markets research for founders and investors",
+          "description": "Produced public-market reports for private-market decisions, reaching more than 2,000 readers."
+        }
+      ]
+    },
+    {
+      "name": "Tritium Partners",
+      "role": "Investment Associate",
+      "dates": "Jun 2024 – Oct 2025",
+      "description": "$1.5B technology-focused private-equity firm.",
+      "examples": [
+        {
+          "title": "Evaluating a talent intelligence acquisition",
+          "description": "Analyzed a $100M+ acquisition and prepared investment committee materials for a transaction that closed."
+        },
+        {
+          "title": "Acquisitions in vertical software and payments",
+          "description": "Tested the economics and customer retention of a vertical software roll-up to guide target discussions."
+        },
+        {
+          "title": "Board oversight for five portfolio companies",
+          "description": "Produced quarterly valuations and reporting that informed hiring and debt repayment across five portfolio companies."
+        },
+        {
+          "title": "An AI valuation tool for investors",
+          "description": "Built a valuation workflow that standardized analysis and saved about two hours per user."
+        },
+        {
+          "title": "Rolling out a market research platform",
+          "description": "Negotiated and rolled out a market-intelligence platform that reached 25% employee usage."
+        }
+      ]
+    },
+    {
+      "name": "EY-Parthenon",
+      "role": "Senior Associate, Private Equity",
+      "dates": "Aug 2022 – May 2024",
+      "description": "Private-equity diligence and corporate strategy practice.",
+      "examples": [
+        {
+          "title": "Where AI could cut costs at a pharmaceutical company",
+          "description": "Ranked generative AI use cases representing about $50M in expected annual savings."
+        },
+        {
+          "title": "Commercial diligence for a B2B software acquisition",
+          "description": "Tested recession risk through customer and historical performance analysis, finding spending was counter-cyclical."
+        },
+        {
+          "title": "Cost analysis for an oilfield services company",
+          "description": "Modeled product mix and operating costs against peers, identifying a 15% gross-profit drag."
+        },
+        {
+          "title": "Commercial diligence for a manufacturing technology acquisition",
+          "description": "Linked the revenue forecast to end-market demand, helping the investor stop pursuit of the asset."
+        },
+        {
+          "title": "Sales strategy for electric vehicle charging",
+          "description": "Analyzed commercial fleet demand and identified priority EV charging customers."
+        }
+      ]
+    },
+    {
+      "name": "Monitor Deloitte",
+      "role": "Strategy Consultant",
+      "dates": "Nov 2020 – Jun 2022",
+      "description": "Strategy consulting focused on growth and transaction work.",
+      "examples": [
+        {
+          "title": "Acquisitions for an enterprise software company",
+          "description": "Screened acquisition candidates and identified 10 high-priority software companies."
+        },
+        {
+          "title": "Expanding shared services in private equity",
+          "description": "Matched service capacity with portfolio demand to set hiring priorities."
+        },
+        {
+          "title": "Comparing consumer finance markets",
+          "description": "Compared consumer-finance markets and prioritized savings-related data products."
+        },
+        {
+          "title": "Demand for film studios in London and Atlanta",
+          "description": "Forecast regional supply and demand, identifying London and Atlanta as priority markets."
+        }
+      ]
+    }
+  ],
+  "earlier": [
+    {
+      "name": "Cisco Systems",
+      "role": "Finance Intern",
+      "year": "2019",
+      "description": "Evaluated financial automation software to support quarterly investor relations reporting."
+    },
+    {
+      "name": "SVB Capital",
+      "role": "Venture Capital Intern",
+      "year": "2018",
+      "description": "Screened more than 250 institutions using historical alternatives allocations and identified 25 fundraising targets."
+    },
+    {
+      "name": "Playground Global",
+      "role": "Venture Capital Intern",
+      "year": "2017",
+      "description": "Developed email and direct mail campaigns for a smart pool monitor, engaging 5,000 customer prospects."
+    }
+  ],
+  "civic": [
+    {
+      "name": "Economic Prosperity Commission",
+      "url": "https://www.austintexas.gov/boards-commissions/board/economic-prosperity-commission",
+      "description": "I develop policy recommendations for Austin City Council. Current work covers AI's effect on labor and a bond-based funding option for Austin Parks and Recreation."
+    },
+    {
+      "name": "Big Brothers Big Sisters of Central Texas",
+      "url": "https://www.bigmentoring.org/",
+      "description": "I meet regularly with a young person through Big Brothers Big Sisters of Central Texas. We work on life skills and confidence, including progress at school."
+    }
+  ],
+  "clients": [
+    "Baker Hughes",
+    "Blackstone",
+    "Goldman Sachs",
+    "Honeywell",
+    "HSBC",
+    "Intel",
+    "Johnson & Johnson",
+    "RBC Capital Markets",
+    "Roche",
+    "TPG"
+  ]
+}
