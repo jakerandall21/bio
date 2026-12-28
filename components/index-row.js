@@ -1,37 +1,16 @@
-import { Mark, External } from './marks'
-
-export function Lock() {
-  return (
-    <span className="private" title="Private project">
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
-        strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <rect x="5" y="10" width="14" height="11" rx="2.5" />
-        <path d="M8 10V7a4 4 0 0 1 8 0v3" />
-      </svg>
-      <span className="sr">Private</span>
-    </span>
-  )
-}
+import Link from 'next/link'
+import { ProjectMark } from './project-mark'
+import { Arrow, External } from './marks'
 
 export function Project({ project }) {
-  const { name, url, description, action } = project
-  const text = (
-    <>
-      <Mark name={name} />
-      <h3>{name}</h3>
-      <span className="leader" />
-      <span className="meta">{description}</span>
-    </>
-  )
-  if (project.private || !url) {
-    return <div className="index-row project">{text}<Lock /></div>
-  }
   return (
-    <a className="index-row project" href={url} target="_blank" rel="noopener noreferrer">
-      {text}
-      <span className="sr">{`${action} ${name} in a new tab`}</span>
-      <External />
-    </a>
+    <Link className="index-row project" href={`/projects/${project.slug}`}>
+      <ProjectMark project={project} />
+      <h3>{project.name}</h3>
+      <span className="leader" />
+      <span className="meta">{project.description}</span>
+      <Arrow />
+    </Link>
   )
 }
 

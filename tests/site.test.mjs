@@ -4,6 +4,9 @@ import { readFileSync } from 'node:fs'
 
 const base = process.env.SITE_URL || 'http://127.0.0.1:3000'
 const data = name => JSON.parse(readFileSync(new URL('../content/' + name + '.json', import.meta.url)))
+const projects = data('projects')
+const publicPaths = ['/', '/work', '/writing', ...projects.map(p => '/projects/' + p.slug)]
+
 async function read(path) {
   const response = await fetch(new URL(path, base))
   assert.equal(response.status, 200, path)
@@ -16,11 +19,11 @@ async function main(path) {
 }
 
 test('all public pages are rendered with accessible navigation', async () => {
-  for (const path of ['/', '/work', '/writing']) {
+  for (const path of publicPaths) {
     const html = await read(path)
     assert.equal((html.match(/<h1[ >]/g) || []).length, 1)
     assert.match(html, /href="#main-content"/)
-    assert.match(html, /aria-current="page"/)
+    assert.match(html, path.startsWith('/projects/') ? /aria-current="location"/ : /aria-current="page"/)
     const canonical = html.match(/rel="canonical" href="([^"]+)"/)?.[1]
     assert.equal(new URL(canonical).href, new URL(path, 'https://jakerandall.bio').href)
     assert.ok(html.includes('href="mailto:jakerandall21@gmail.com"'))
@@ -31,7 +34,7 @@ test('all public pages are rendered with accessible navigation', async () => {
 test('each route has a public share preview in the initial HTML', async () => {
   const origin = 'https://jakerandall.bio'
   const seen = new Set()
-  for (const path of ['/', '/work', '/writing']) {
+  for (const path of publicPaths) {
     const head = (await read(path)).split('</head>')[0]
     const tags = Object.fromEntries([...head.matchAll(/<meta (?:property|name)="([^"]+)" content="([^"]+)"/g)]
       .map(([, key, value]) => [key, value]))
@@ -63,31 +66,55 @@ test('each route has a public share preview in the initial HTML', async () => {
   }
 })
 
-test('the project index is alphabetical and only public projects have links', async () => {
+test('the project index is alphabetical and leads to project pages', async () => {
   const home = await main('/')
-  const projects = data('projects')
   const section = home.match(/<section [^>]*id="projects"[^>]*>(.*?)<\/section>/s)[1]
   const rows = section.match(/<li>.*?<\/li>/gs)
   assert.equal(rows.length, projects.length)
   const names = projects.map(p => p.name)
-  assert.equal(new Set(names).size, projects.length)
-  assert.deepEqual(names, [...names].sort((a, b) => a.localeCompare(b, 'en')))
-  for (const name of ['Atlas', 'Impasta', 'Node', 'Scripture', 'Tacit']) assert.ok(names.includes(name))
-  projects.forEach(({ name, url, description, action, private: isPrivate }, i) => {
+  assert.deepEqual(names, ['Impasta', 'Node', 'Scripture', 'Tacit'])
+  projects.forEach(({ name, slug, description }, i) => {
     assert.ok(rows[i].includes('<h3>' + name + '</h3>'))
-    assert.ok(description && rows[i].includes(description))
-    if (isPrivate) {
-      assert.equal(url, null)
-      assert.ok(rows[i].includes('Private'))
-    }
-    if (url) {
-      assert.equal(new URL(url).protocol, 'https:')
-      assert.ok(description && action)
-      assert.ok(rows[i].includes('href="' + url + '"'))
-    } else {
-      assert.doesNotMatch(rows[i], /<a /)
-    }
+    assert.ok(rows[i].includes(description))
+    assert.ok(rows[i].includes('href="/projects/' + slug + '"'))
   })
+  assert.doesNotMatch(section, /<img|target="_blank"/)
+})
+
+test('each project has a story, screenshots for both sizes, a way to try it and a next link', async () => {
+  for (const [i, project] of projects.entries()) {
+    const { slug, story, url, action, alt } = project
+    const page = await main('/projects/' + slug)
+    assert.ok(page.includes(story))
+    assert.ok(page.includes(action))
+    assert.ok(page.includes('alt="' + alt + '"'))
+    assert.ok(page.includes('href="' + url + '"'))
+    assert.ok(page.includes('href="/#projects"'))
+    assert.ok(page.includes('href="/projects/' + projects[(i + 1) % projects.length].slug + '"'))
+    for (const suffix of ['', '-mobile']) {
+      const path = '/assets/projects/' + slug + suffix + '.webp'
+      assert.ok(page.includes(path))
+      const response = await fetch(new URL(path, base))
+      assert.equal(response.status, 200)
+      assert.match(response.headers.get('content-type'), /^image\/webp/)
+      const bytes = Buffer.from(await response.arrayBuffer())
+      assert.equal(bytes.toString('ascii', 8, 12), 'WEBP')
+      assert.ok(bytes.length < 450_000)
+    }
+    if (slug === 'node') {
+      assert.equal(url, '/projects/node/demo')
+      assert.match(page, /fictional/)
+      const demo = await main(url)
+      assert.match(demo, /<select/)
+      assert.match(demo, /Draft a note/)
+      assert.doesNotMatch(demo, /<form|https?:/)
+    } else {
+      assert.equal(new URL(url).protocol, 'https:')
+      assert.match(page, /rel="noopener noreferrer"/)
+    }
+  }
+  const unknown = await fetch(new URL('/projects/unknown', base))
+  assert.equal(unknown.status, 404)
 })
 
 test('all seven essays are linked in order from both the homepage and writing page', async () => {
@@ -127,7 +154,7 @@ test('robots and sitemap point to the production domain', async () => {
   const robots = await read('/robots.txt')
   assert.ok(robots.includes('Sitemap: https://jakerandall.bio/sitemap.xml'))
   const xml = await read('/sitemap.xml')
-  for (const path of ['/', '/work', '/writing']) {
+  for (const path of publicPaths) {
     assert.ok(xml.includes('<loc>https://jakerandall.bio' + path + '</loc>'))
   }
 })

@@ -15,13 +15,6 @@ const marks = {
       <path d="M2 26c9 0 16 2 22 6 6-4 13-6 22-6M2 32c9 0 16 2 22 6 6-4 13-6 22-6M2 38c9 0 16 2 22 6 6-4 13-6 22-6" strokeWidth="3.4"/>
     </g>
   ),
-  Atlas: (
-    <g transform="rotate(-25 24 24)" fill="none" stroke="currentColor" strokeWidth="2.1">
-      <circle cx="24" cy="24" r="20.5"/>
-      <ellipse cx="24" cy="24" rx="11" ry="20.5"/>
-      <path d="M3.5 24h41M24 3.5v41M6.6 13q17.4 6 34.8 0M6.6 35q17.4-6 34.8 0"/>
-    </g>
-  ),
   Node: (
     <g stroke="currentColor" strokeWidth="3.2" fill="currentColor">
       <path d="M24 8 8 36h32L24 8" fill="none"/>
@@ -39,6 +32,15 @@ export function External() {
     <svg className="external" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"
       fill="none" stroke="currentColor" strokeWidth="1.55" strokeLinecap="round" strokeLinejoin="round">
       <path d="M5 19 19 5M6.5 5H19v12.5"/>
+    </svg>
+  )
+}
+
+export function Arrow({ back = false }) {
+  return (
+    <svg className="arrow" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"
+      fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round">
+      <path d={back ? 'M21 12H3m8-8-8 8 8 8' : 'M3 12h18m-8-8 8 8-8 8'} />
     </svg>
   )
 }

@@ -40,6 +40,21 @@
     h1 { margin: 0; font-size: 96px; letter-spacing: -.052em; font-weight: 570; line-height: 1.05 }
     svg { width: 98px; height: 68px; margin: 62px 0 20px }
     p { font-size: 36px; margin: 64px 0 15px; letter-spacing: -.035em; font-weight: 485 }
+    article.project { background: var(--tint) }
+    .project::before, .project::after { display: none }
+    .project p { color: #50545a; margin: 44px 0 7px; font-size: 32px }
+    .project h1 { font-size: 92px; margin-bottom: 40px }
+    .project img {
+      width: 1010px;
+      border-radius: 22px;
+      box-shadow: 0 0 0 1px #15161912, 0 12px 60px #1516191c;
+    }
+    #impasta { --tint: #03252a }
+    #impasta img { width: 1510px; margin-top: -50px; margin-left: 72px }
+    #node { --tint: #e5ece6 }
+    #scripture { --tint: #f5eee0 }
+    #tacit { --tint: #ebeffc }
+    #tacit img { flex: none; height: 420px; object-fit: cover; object-position: center 45% }
   </style>
 </head>
 <body>
@@ -52,5 +67,20 @@
   </article>
   <article id="work"><p>Jake Randall</p><h1>Work</h1></article>
   <article id="writing"><p>Jake Randall</p><h1>Writing</h1></article>
+  <article class="project" id="impasta">
+    <img src="../public/assets/projects/impasta.webp" alt="Impasta" />
+  </article>
+  <article class="project" id="node">
+    <p>Jake Randall · Demo</p><h1>Node</h1>
+    <img src="../public/assets/projects/node.webp" alt="Node screenshot" />
+  </article>
+  <article class="project" id="scripture">
+    <p>Jake Randall</p><h1>Scripture</h1>
+    <img src="../public/assets/projects/scripture.webp" alt="Scripture screenshot" />
+  </article>
+  <article class="project" id="tacit">
+    <p>Jake Randall</p><h1>Tacit</h1>
+    <img src="../public/assets/projects/tacit.webp" alt="Tacit screenshot" />
+  </article>
 </body>
 </html>

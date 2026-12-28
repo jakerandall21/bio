@@ -11,7 +11,7 @@ export default function Work() {
       <div className="work-lead">
         <div>
           <h1>Work</h1>
-          <p className="deck">I’m a senior associate at Sapphire Ventures. I research enterprise AI, software, and the power needed to run data centers. I also help manage the firm’s public equity portfolio.</p>
+          <p className="deck">I’m a senior associate at Sapphire Ventures in Austin, Texas. I research enterprise AI, software, and the power needed to run data centers. I also help manage the firm’s public equity portfolio.</p>
           <p className="deck">Before Sapphire, I worked in private equity and strategy consulting. I studied business and economics at UNC Chapel Hill.</p>
         </div>
         <img className="portrait" src="/assets/headshot-960.webp" alt="Jake Randall" width="960" height="1200" />

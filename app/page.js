@@ -7,7 +7,7 @@ import { External } from '../components/marks'
 import { pageMetadata } from './metadata'
 
 export const metadata = pageMetadata('/', 'Jake Randall',
-  'I research technology companies at Sapphire Ventures, build software, and write essays in Austin, Texas.')
+  'I research software companies at Sapphire Ventures. Outside work, I build apps, make games, and write essays.')
 
 export default function Home() {
   return (
@@ -15,8 +15,8 @@ export default function Home() {
       <section className="intro" aria-labelledby="name">
         <div className="frame intro-text">
           <h1 id="name">Jake Randall</h1>
-          <p>I research technology companies at <a href={sapphire}>Sapphire Ventures</a>.{' '}
-            <span>I build software and <Link href="/writing">write essays</Link> in Austin, Texas.</span>
+          <p>I research software companies at <a href={sapphire}>Sapphire Ventures</a>.{' '}
+            <span>Outside work, I build apps, make games, and <Link href="/writing">write essays</Link>.</span>
           </p>
         </div>
         <img className="descent" width="2172" height="724" fetchPriority="high"

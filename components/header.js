@@ -93,7 +93,8 @@ export function Header() {
             {pages.map(item => item.path === '/' && path === '/' ?
               <a key={item.path} href="/#projects" aria-current="page">{item.label}</a> :
               <Link key={item.path} href={item.path === '/' ? '/#projects' : item.path}
-                aria-current={path === item.path ? 'page' : undefined}>{item.label}</Link>
+                aria-current={path === item.path ? 'page' :
+                  item.path === '/' && path.startsWith('/projects/') ? 'location' : undefined}>{item.label}</Link>
             )}
           </nav>
           <Contact />

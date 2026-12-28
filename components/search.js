@@ -4,14 +4,14 @@ import { useEffect, useRef, useState } from 'react'
 import projects from '../content/projects.json'
 import essays from '../content/essays.json'
 import { jobs, civic } from '../content/experience.json'
-import { Lock } from './index-row'
+import Link from 'next/link'
 import { External } from './marks'
 
 const groups = ['All', 'Projects', 'Writing', 'Work']
 const items = [
   ...projects.map(project => ({
     group: 'Projects', title: project.name, label: project.description,
-    href: project.private ? null : project.url,
+    href: `/projects/${project.slug}`, keywords: project.story,
   })),
   ...essays.map(essay => ({
     group: 'Writing', title: essay.title, label: essay.date,
@@ -99,6 +99,8 @@ export function Search() {
               }}
               onKeyDown={event => {
                 if (event.key === 'Enter' && !event.nativeEvent.isComposing && results[0]?.href) {
+                  // Closing the dialog restores focus to the trigger. Don't activate it again.
+                  event.preventDefault()
                   list.current.querySelector('a')?.click()
                 }
                 if (event.key === 'Escape') {
@@ -127,15 +129,17 @@ export function Search() {
             {results.length === 0 && <li className="empty">No matches. Try another search.</li>}
             {results.map(item => {
               const body = <span>{item.title}<small>{item.label}</small></span>
-              const external = item.href?.startsWith('https:')
+              const external = item.href.startsWith('https:')
               return (
                 <li key={item.title}>
-                  {item.href ? (
+                  {item.group === 'Projects' ? (
+                    <Link href={item.href} onClick={() => dialog.current.close()}>{body}</Link>
+                  ) : (
                     <a href={item.href} onClick={() => dialog.current.close()}
                       target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined}>
                       {body}{external && <External />}
                     </a>
-                  ) : <div>{body}<Lock /></div>}
+                  )}
                 </li>
               )
             })}

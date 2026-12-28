@@ -1,32 +1,39 @@
 [
   {
-    "name": "Atlas",
-    "description": "Fundraising data platform",
-    "url": null,
-    "private": true
-  },
-  {
     "name": "Impasta",
+    "slug": "impasta",
     "description": "Bluffing game for 3–12 friends",
+    "story": "I wanted a game we could play while we waited for dinner. Everyone gives a one-word clue, even the person who never saw the secret word.",
     "url": "https://impasta-playtest.simplelodge258.chatgpt.site/",
-    "action": "Play"
+    "action": "Play Impasta",
+    "alt": "Impasta’s opening scene, with four pasta characters investigating a stolen recipe in a moonlit kitchen."
   },
   {
     "name": "Node",
+    "slug": "node",
     "description": "Job search through your network",
-    "url": null,
-    "private": true
+    "story": "When a company catches my eye, my first question is “Who do I know there?” I built Node to help job seekers find a familiar face at each company on their shortlist.",
+    "url": "/projects/node/demo",
+    "action": "Try the demo",
+    "alt": "Node shows a direct connection to Ben at Juniper Bay and a question to ask him about his team. All names and companies are fictional.",
+    "caption": "Node is private. The screenshot and demo use fictional people and companies."
   },
   {
     "name": "Scripture",
+    "slug": "scripture",
     "description": "Illustrated Bible reader",
-    "url": "https://scripture.simplelodge258.chatgpt.site/",
-    "action": "Read"
+    "story": "I wanted reading the Bible on my phone to feel like opening an illustrated book. In Scripture, I can swipe to study a verse without losing my place in the chapter.",
+    "url": "https://scripture.simplelodge258.chatgpt.site/v5/?theme=worry",
+    "action": "Start reading",
+    "alt": "An illustrated reading of Matthew 6 in Scripture, with birds and lilies above the passage on worry."
   },
   {
     "name": "Tacit",
+    "slug": "tacit",
     "description": "AI customer interviews for investors",
+    "story": "A customer can say “yes” to renewing and still sound unsure. I built Tacit so investors can hear the exchange behind each finding in an AI interview.",
     "url": "https://tacit.simplelodge258.chatgpt.site/",
-    "action": "Explore"
+    "action": "Try Tacit",
+    "alt": "Tacit’s sample customer interview about a software renewal, with a transcript and audio of the exchange."
   }
 ]

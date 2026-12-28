@@ -1,6 +1,6 @@
 # Jake Randall
 
-A Next.js redesign of [jakerandall.bio](https://jakerandall.bio/). The source was reconstructed from the public site and its published content. It uses standard Next.js defaults with all three pages pre-rendered.
+A Next.js redesign of [jakerandall.bio](https://jakerandall.bio/). The source was reconstructed from the public site and its published content. It uses standard Next.js defaults with all pages pre-rendered.
 
 ## Run and test
 
@@ -16,12 +16,12 @@ Open http://localhost:3000 and run `npm test` from another terminal. To test a d
 
 ## Edit the site
 
-- The homepage is in `app/page.js`. Keep `content/projects.json` in alphabetical order. Private entries display a lock and have no outbound link. For a public project, remove the private flag and add its public HTTPS URL and a short action label. The project symbols are in `components/marks.js`.
-- Atlas and Node are private and appear only by name, symbol and description. Impasta points to the web playtest. Tacit points to its public sample. Scripture opens the illustrated reader.
+- The homepage is in `app/page.js`. Keep `content/projects.json` in alphabetical order. Each entry supplies the index, search, a page at `/projects/[slug]`, and the sitemap. Give it a short description, the story behind it, an action and a URL. The project symbols are in `components/marks.js`.
+- The screenshot viewer uses desktop and phone captures from `public/assets/projects/{slug}.webp` and `{slug}-mobile.webp`. Capture both views at double resolution for high-density screens. The Node demo is a standalone illustration with fictional data. Keep all private app data and credentials out of this repo.
 - Professional and civic work is in `content/experience.json`. The seven essays, including the original titles, subtitles, dates and links from [Convergence](https://jakerandall.substack.com/archive), are in `content/essays.json`. Add new entries at the top of the file for the homepage, Writing page and search. Update navigation, the primary domain and contact links in `content/site.js`.
 - Search runs locally in the browser. Open it with the magnifying glass, Command-K, Control-K or the slash key. Use the arrow keys to move through links and Escape to close.
 - The original headshot, Inter variable font and font license are stored locally. The generated skiing scene and JR monogram were created for this design.
-- Sharing uses the route titles and descriptions in `app/metadata.js` and the page files. To update the cards, serve `design/share.html` locally with the project root as the web root. Export each article at 1200 × 630 as `public/assets/share-{home,work,writing}.jpg`. Keep important details inside the central square for narrow thumbnails.
+- Sharing uses the route titles and descriptions in `app/metadata.js` and the page files. To update the cards, serve `design/share.html` locally with the project root as the web root. Export each article at 1200 × 630 as `public/assets/share-{article-id}.jpg`. Keep important details inside the central square for narrow thumbnails.
 
 ## Design
 
