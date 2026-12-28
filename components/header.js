@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Search } from './search'
 import { pages, calendar, email, linkedIn } from '../content/site'
 
@@ -10,8 +10,8 @@ function Signature() {
   return (
     <svg aria-hidden="true" className="signature" viewBox="0 0 84 58" fill="none"
       stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M5 22C12 13 31 5 41 5C44 5 44 7 42 10C37 19 22 48 10 52C-1 55 6 36 34 27C40 25 54 22 59 22" strokeWidth="3.3"/>
-      <path d="M30 23C43 11 58 6 69 7C81 9 67 22 49 27C46 28 45 29 48 30C59 34 61 47 80 44M56 14C52 23 44 35 39 44" strokeWidth="3.3"/>
+      <path pathLength="1" d="M5 22C12 13 31 5 41 5C44 5 44 7 42 10C37 19 22 48 10 52C-1 55 6 36 34 27C40 25 54 22 59 22" strokeWidth="3.3"/>
+      <path pathLength="1" d="M30 23C43 11 58 6 69 7C81 9 67 22 49 27C46 28 45 29 48 30C59 34 61 47 80 44M56 14C52 23 44 35 39 44" strokeWidth="3.3"/>
     </svg>
   )
 }
@@ -36,7 +36,11 @@ function Contact() {
           setMessage('')
           dialog.current.showModal()
         }}>
-        Contact
+        <span>Contact</span>
+        <svg className="mail" aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" stroke="currentColor" strokeWidth="1.65" fill="none">
+          <rect x="2" y="4.5" width="20" height="15" rx="3" />
+          <path d="m3 6 9 7 9-7" />
+        </svg>
       </a>
       <dialog ref={dialog} aria-labelledby="contact-title" onClick={event => {
         if (event.target === dialog.current) dialog.current.close()
@@ -69,18 +73,33 @@ function Contact() {
 
 export function Header() {
   const path = usePathname()
+  const sentinel = useRef(null)
+  const [stuck, setStuck] = useState(false)
+  useEffect(() => {
+    const observer = new IntersectionObserver(([entry]) => setStuck(!entry.isIntersecting))
+    observer.observe(sentinel.current)
+    return () => observer.disconnect()
+  }, [])
+
   return (
-    <header className="top frame">
-      <Link href="/" className="monogram" aria-label="Jake Randall home"><Signature /></Link>
-      <nav aria-label="Main">
-        {pages.map(item => (
-          <Link key={item.path} href={item.path === '/' ? '/#projects' : item.path} aria-current={path === item.path ? 'page' : undefined}>
-            {item.label}
-          </Link>
-        ))}
-      </nav>
-      <Contact />
-      <Search />
-    </header>
+    <>
+      <div ref={sentinel} className="sentinel" aria-hidden="true" />
+      <header className="masthead" data-stuck={stuck}>
+        <div className="top frame">
+          {path === '/' ?
+            <a href="#top" className="monogram" aria-label="Jake Randall home"><Signature /></a> :
+            <Link href="/" className="monogram" aria-label="Jake Randall home"><Signature /></Link>}
+          <nav aria-label="Main">
+            {pages.map(item => item.path === '/' && path === '/' ?
+              <a key={item.path} href="/#projects" aria-current="page">{item.label}</a> :
+              <Link key={item.path} href={item.path === '/' ? '/#projects' : item.path}
+                aria-current={path === item.path ? 'page' : undefined}>{item.label}</Link>
+            )}
+          </nav>
+          <Contact />
+          <Search />
+        </div>
+      </header>
+    </>
   )
 }

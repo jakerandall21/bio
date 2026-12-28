@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Jake Randall | Share images</title>
+  <style>
+    @font-face {
+      font-family: Inter;
+      src: url(../public/assets/inter.woff2) format('woff2');
+      font-weight: 100 900;
+    }
+    body { margin: 0; background: #ddd; color: #151619; font-family: Inter, sans-serif }
+    article {
+      width: 1200px;
+      height: 630px;
+      overflow: hidden;
+      margin: 0 0 32px;
+      position: relative;
+      isolation: isolate;
+      display: flex;
+      align-items: center;
+      flex-direction: column;
+      background: white;
+    }
+    article::before {
+      content: '';
+      position: absolute;
+      inset: 30px 0 0;
+      background: url(../public/assets/descent.webp) no-repeat 63% center / cover;
+      mask-image: linear-gradient(transparent, black 17%);
+      z-index: -1;
+    }
+    article::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(white 22%, transparent 52%);
+      z-index: -1;
+    }
+    h1 { margin: 0; font-size: 96px; letter-spacing: -.052em; font-weight: 570; line-height: 1.05 }
+    svg { width: 98px; height: 68px; margin: 62px 0 20px }
+    p { font-size: 36px; margin: 64px 0 15px; letter-spacing: -.035em; font-weight: 485 }
+  </style>
+</head>
+<body>
+  <!-- Each article is a 1200 × 630 browser export at 1x. Keep the name and skier inside a centered square. -->
+  <article id="home">
+    <svg viewBox="0 0 84 58" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.3">
+      <path d="M5 22C12 13 31 5 41 5C44 5 44 7 42 10C37 19 22 48 10 52C-1 55 6 36 34 27C40 25 54 22 59 22M30 23C43 11 58 6 69 7C81 9 67 22 49 27C46 28 45 29 48 30C59 34 61 47 80 44M56 14C52 23 44 35 39 44"/>
+    </svg>
+    <h1>Jake Randall</h1>
+  </article>
+  <article id="work"><p>Jake Randall</p><h1>Work</h1></article>
+  <article id="writing"><p>Jake Randall</p><h1>Writing</h1></article>
+</body>
+</html>

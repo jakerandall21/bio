@@ -29,18 +29,23 @@ export function Project({ project }) {
   return (
     <a className="index-row project" href={url} target="_blank" rel="noopener noreferrer">
       {text}
-      <span className="sr">{action} {name} in a new tab</span>
+      <span className="sr">{`${action} ${name} in a new tab`}</span>
       <External />
     </a>
   )
 }
 
 export function Essay({ essay }) {
+  const parts = essay.title.match(/^(.+? \d+): (.+)$/)
+  const [, series, headline] = parts || [null, null, essay.title]
   return (
     <a href={essay.url} className="index-row essay" target="_blank" rel="noopener noreferrer">
-      <h3>{essay.title}</h3>
+      <h3>{headline}</h3>
       <span className="leader" />
-      <time className="meta">{essay.date}</time>
+      <span className="meta">
+        {series && <span className="series">{series}</span>}
+        <time>{essay.date}</time>
+      </span>
       <External />
     </a>
   )

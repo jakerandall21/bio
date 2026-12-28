@@ -21,6 +21,13 @@ Open http://localhost:3000 and run `npm test` from another terminal. To test a d
 - Professional and civic work is in `content/experience.json`. The seven essays, including the original titles, subtitles, dates and links from [Convergence](https://jakerandall.substack.com/archive), are in `content/essays.json`. Add new entries at the top of the file for the homepage, Writing page and search. Update navigation, the primary domain and contact links in `content/site.js`.
 - Search runs locally in the browser. Open it with the magnifying glass, Command-K, Control-K or the slash key. Use the arrow keys to move through links and Escape to close.
 - The original headshot, Inter variable font and font license are stored locally. The generated skiing scene and JR monogram were created for this design.
+- Sharing uses the route titles and descriptions in `app/metadata.js` and the page files. To update the cards, serve `design/share.html` locally with the project root as the web root. Export each article at 1200 × 630 as `public/assets/share-{home,work,writing}.jpg`. Keep important details inside the central square for narrow thumbnails.
+
+## Design
+
+Use the shared values in `app/style.css` for margins, section spacing, text colors and motion. The header, headings, lists and footer use a single centered column. The panorama spans the screen. Inter sets the type throughout, with red borrowed from the ski jacket for the active page, focus and hover details.
+
+On phones, stack descriptions under their titles and keep each linked row tappable. Use the same project and essay components for new entries. Keep motion optional and test with reduced motion, touch and a keyboard.
 
 ## Publishing
 

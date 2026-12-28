@@ -28,6 +28,41 @@ test('all public pages are rendered with accessible navigation', async () => {
   }
 })
 
+test('each route has a public share preview in the initial HTML', async () => {
+  const origin = 'https://jakerandall.bio'
+  const seen = new Set()
+  for (const path of ['/', '/work', '/writing']) {
+    const head = (await read(path)).split('</head>')[0]
+    const tags = Object.fromEntries([...head.matchAll(/<meta (?:property|name)="([^"]+)" content="([^"]+)"/g)]
+      .map(([, key, value]) => [key, value]))
+    const title = head.match(/<title>([^<]+)<\/title>/)[1]
+    assert.match(title, /Jake Randall/)
+    assert.equal(new URL(tags['og:url']).href, new URL(path, origin).href)
+    assert.equal(tags['twitter:card'], 'summary_large_image')
+    assert.match(head, /rel="apple-touch-icon"[^>]+sizes="180x180"/)
+    assert.ok(tags.description)
+    for (const prefix of ['og:', 'twitter:']) {
+      assert.equal(tags[prefix + 'title'], title)
+      assert.equal(tags[prefix + 'description'], tags.description)
+      assert.ok(tags[prefix + 'image:alt'])
+      assert.equal(tags[prefix + 'image'], tags['og:image'])
+    }
+    const image = new URL(tags['og:image'])
+    assert.equal(image.origin, origin)
+    assert.equal(tags['og:image:width'], '1200')
+    assert.equal(tags['og:image:height'], '630')
+    assert.equal(tags['og:image:type'], 'image/jpeg')
+    assert.ok(!seen.has(image.pathname))
+    seen.add(image.pathname)
+    const response = await fetch(new URL(image.pathname, base))
+    assert.equal(response.status, 200)
+    assert.match(response.headers.get('content-type'), /^image\/jpeg/)
+    const bytes = Buffer.from(await response.arrayBuffer())
+    assert.equal(bytes.readUInt16BE(0), 0xffd8)
+    assert.ok(bytes.length < 300_000)
+  }
+})
+
 test('the project index is alphabetical and only public projects have links', async () => {
   const home = await main('/')
   const projects = data('projects')
@@ -65,9 +100,15 @@ test('all seven essays are linked in order from both the homepage and writing pa
     const links = [...html.matchAll(/href="(https:\/\/jakerandall\.substack\.com\/p\/[^"]+)"/g)]
     assert.deepEqual(links.map(match => match[1]), urls)
     for (const essay of essays) {
-      assert.ok(html.includes(essay.title))
       assert.ok(html.includes(essay.date))
-      if (path === '/writing') assert.ok(html.includes(essay.subtitle))
+      if (path === '/writing') {
+        assert.ok(html.includes(essay.title))
+        assert.ok(html.includes(essay.subtitle))
+      } else {
+        const parts = essay.title.match(/^(.+? \d+): (.+)$/)
+        assert.ok(html.includes('<h3>' + (parts?.[2] || essay.title) + '</h3>'))
+        if (parts) assert.ok(html.includes('<span class="series">' + parts[1] + '</span>'))
+      }
     }
   }
 })

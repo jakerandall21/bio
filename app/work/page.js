@@ -1,11 +1,9 @@
 import { jobs, earlier, civic, clients } from '../../content/experience.json'
 import { External } from '../../components/marks'
+import { pageMetadata } from '../metadata'
 
-export const metadata = {
-  title: 'Work',
-  description: 'Jake Randall’s experience in investment research, private equity and consulting, and his civic work in Austin.',
-  alternates: { canonical: '/work' },
-}
+export const metadata = pageMetadata('/work', 'Work',
+  'Investment research at Sapphire Ventures, past work in private equity and consulting, and civic projects in Austin.')
 
 export default function Work() {
   return (

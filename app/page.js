@@ -4,8 +4,10 @@ import essays from '../content/essays.json'
 import { sapphire, substack } from '../content/site'
 import { Project, Essay } from '../components/index-row'
 import { External } from '../components/marks'
+import { pageMetadata } from './metadata'
 
-export const metadata = { alternates: { canonical: '/' } }
+export const metadata = pageMetadata('/', 'Jake Randall',
+  'I research technology companies at Sapphire Ventures, build software, and write essays in Austin, Texas.')
 
 export default function Home() {
   return (

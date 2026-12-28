@@ -1,12 +1,10 @@
 import essays from '../../content/essays.json'
 import { substack } from '../../content/site'
 import { External } from '../../components/marks'
+import { pageMetadata } from '../metadata'
 
-export const metadata = {
-  title: 'Writing',
-  description: 'Jake Randall’s essays on technology, investing and public life.',
-  alternates: { canonical: '/writing' },
-}
+export const metadata = pageMetadata('/writing', 'Writing',
+  'Essays from Convergence on technology, investing, and public life by Jake Randall.')
 
 export default function Writing() {
   return (
