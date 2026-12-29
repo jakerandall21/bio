@@ -2,13 +2,12 @@
 
 import { useEffect, useRef, useState } from 'react'
 import projects from '../content/projects.json'
-import essays from '../content/essays.json'
 import { jobs, civic } from '../content/experience.json'
 import Link from 'next/link'
 import { External } from './marks'
 
 const groups = ['All', 'Projects', 'Writing', 'Work']
-const items = [
+const buildIndex = essays => [
   ...projects.map(project => ({
     group: 'Projects', title: project.name, label: project.description,
     href: `/projects/${project.slug}`, keywords: project.story,
@@ -35,21 +34,23 @@ function Magnifier() {
   )
 }
 
-export function Search() {
+export function Search({ essays }) {
   const dialog = useRef(null)
   const field = useRef(null)
   const list = useRef(null)
   const trigger = useRef(null)
+  const [active, setActive] = useState(false)
   const [query, setQuery] = useState('')
   const [category, setCategory] = useState('All')
   const terms = query.toLowerCase().trim().split(/\s+/)
-  const results = items.filter(item => {
+  const results = !active ? [] : buildIndex(essays).filter(item => {
     if (category !== 'All' && item.group !== category) return false
     const haystack = [item.title, item.group, item.label, item.keywords].join(' ').toLowerCase()
     return terms.every(term => haystack.includes(term))
   })
 
   function openSearch() {
+    setActive(true)
     setQuery('')
     setCategory('All')
     dialog.current.showModal()
@@ -87,7 +88,7 @@ export function Search() {
         ref={trigger} onClick={openSearch}>
         <Magnifier />
       </button>
-      <dialog ref={dialog} aria-label="Search site" className="search" onKeyDown={navigate}
+      <dialog ref={dialog} aria-label="Search site" className="search" onKeyDown={navigate} onClose={() => setActive(false)}
         onClick={event => { if (event.target === dialog.current) dialog.current.close() }}>
         <div className="search-shell">
           <div className="search-box">
@@ -126,7 +127,7 @@ export function Search() {
           </div>
           <span className="sr" role="status">{results.length} results</span>
           <ul className="results" ref={list}>
-            {results.length === 0 && <li className="empty">No matches. Try another search.</li>}
+            {active && results.length === 0 && <li className="empty">No matches. Try another search.</li>}
             {results.map(item => {
               const body = <span>{item.title}<small>{item.label}</small></span>
               const external = item.href.startsWith('https:')

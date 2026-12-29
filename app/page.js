@@ -1,17 +1,20 @@
 import Link from 'next/link'
 import projects from '../content/projects.json'
-import essays from '../content/essays.json'
-import { sapphire, substack } from '../content/site'
+import { getLibrary } from './library'
+import { StructuredData } from '../components/structured-data'
+import { sapphire } from '../content/site'
 import { Project, Essay } from '../components/index-row'
-import { External } from '../components/marks'
+import { Arrow } from '../components/marks'
 import { pageMetadata } from './metadata'
 
 export const metadata = pageMetadata('/', 'Jake Randall',
   'I research software companies at Sapphire Ventures. Outside work, I build apps, make games, and write essays.')
 
-export default function Home() {
+export default async function Home() {
+  const { essays } = await getLibrary()
   return (
     <>
+      <StructuredData />
       <section className="intro" aria-labelledby="name">
         <div className="frame intro-text">
           <h1 id="name">Jake Randall</h1>
@@ -20,7 +23,8 @@ export default function Home() {
           </p>
         </div>
         <img className="descent" width="2172" height="724" fetchPriority="high"
-          src="/assets/descent.webp" alt="A skier in red descends a steep snowfield into a sea of clouds." />
+          srcSet="/assets/descent-960.webp 960w, /assets/descent-1440.webp 1440w, /assets/descent-2172.webp 2172w"
+          sizes="(max-width: 47rem) 720px, 100vw" src="/assets/descent.webp" alt="A skier in red descends a steep snowfield into a sea of clouds." />
       </section>
 
       <div className="frame">
@@ -32,12 +36,12 @@ export default function Home() {
         </section>
         <section className="index" id="writing" aria-labelledby="writing-heading">
           <div className="section-head">
-            <h2 className="section-title" id="writing-heading">Writing</h2>
-            <a className="quiet-link" href={substack} target="_blank" rel="noopener noreferrer">
-              Substack <External />
-            </a>
+            <h2 className="section-title" id="writing-heading">Recent writing</h2>
+            <Link className="quiet-link" href="/writing">
+              All essays <Arrow />
+            </Link>
           </div>
-          <ul>{essays.map(essay => <li key={essay.url}><Essay essay={essay} /></li>)}</ul>
+          <ul>{essays.slice(0, 3).map(essay => <li key={essay.url}><Essay essay={essay} /></li>)}</ul>
         </section>
       </div>
     </>

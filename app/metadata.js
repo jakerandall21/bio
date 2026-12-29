@@ -1,5 +1,11 @@
 import { origin } from '../content/site'
 
+const previewAlts = {
+  '/': 'A skier in red carving downhill into clouds.',
+  '/work': 'Portrait of Jake Randall, senior associate at Sapphire Ventures.',
+  '/writing': 'A hand reaches toward three runners in an illustration for Convergence.',
+}
+
 // Fully specify each page. Messaging clients can read these tags without JavaScript.
 export function pageMetadata(path, title, description, project) {
   const fullTitle = path === '/' ? title : title + ' — Jake Randall'
@@ -8,7 +14,7 @@ export function pageMetadata(path, title, description, project) {
     type: 'image/jpeg',
     width: 1200,
     height: 630,
-    alt: project?.alt || fullTitle + ' · A skier in red carving downhill into clouds.',
+    alt: project?.alt || previewAlts[path],
   }
   const preview = { title: fullTitle, description, images: [image] }
   return {

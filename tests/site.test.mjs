@@ -117,27 +117,26 @@ test('each project has a story, screenshots for both sizes, a way to try it and 
   assert.equal(unknown.status, 404)
 })
 
-test('all seven essays are linked in order from both the homepage and writing page', async () => {
-  const essays = data('essays')
-  assert.ok(essays.length >= 7)
-  const urls = essays.map(e => e.url)
-  assert.equal(new Set(urls).size, urls.length)
-  for (const path of ['/', '/writing']) {
-    const html = await main(path)
-    const links = [...html.matchAll(/href="(https:\/\/jakerandall\.substack\.com\/p\/[^"]+)"/g)]
-    assert.deepEqual(links.map(match => match[1]), urls)
-    for (const essay of essays) {
-      assert.ok(html.includes(essay.date))
-      if (path === '/writing') {
-        assert.ok(html.includes(essay.title))
-        assert.ok(html.includes(essay.subtitle))
-      } else {
-        const parts = essay.title.match(/^(.+? \d+): (.+)$/)
-        assert.ok(html.includes('<h3>' + (parts?.[2] || essay.title) + '</h3>'))
-        if (parts) assert.ok(html.includes('<span class="series">' + parts[1] + '</span>'))
-      }
-    }
+test('the homepage highlights three recent essays and Writing keeps the complete archive', async () => {
+  const saved = data('essays')
+  const home = await main('/')
+  const writing = await main('/writing')
+  const links = html => [...html.matchAll(/href="(https:\/\/jakerandall\.substack\.com\/p\/[^"]+)"/g)].map(match => match[1])
+  const archive = links(writing.slice(writing.indexOf('<section')))
+  assert.equal(new Set(archive).size, archive.length)
+  assert.ok(archive.length >= saved.length)
+  assert.deepEqual(links(home), archive.slice(0, 3))
+  assert.ok(home.includes('All essays'))
+  assert.ok(writing.includes('Why I started Convergence'))
+  assert.ok(writing.includes('class="feature" href="' + saved.at(-1).url + '"'))
+  for (const essay of saved) {
+    assert.ok(archive.includes(essay.url))
+    assert.ok(writing.includes(essay.title.replace(/^.+? \d+: /, '')))
+    assert.ok(writing.includes(essay.subtitle))
   }
+  const structured = html => JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1])
+  assert.equal(structured(home).mainEntity.name, 'Jake Randall')
+  assert.deepEqual(structured(writing).mainEntity.itemListElement.map(item => item.url), archive)
 })
 
 test('search destinations for work and civic organizations are available', async () => {

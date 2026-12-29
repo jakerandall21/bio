@@ -41,7 +41,7 @@
     svg { width: 98px; height: 68px; margin: 62px 0 20px }
     p { font-size: 36px; margin: 64px 0 15px; letter-spacing: -.035em; font-weight: 485 }
     article.project { background: var(--tint) }
-    .project::before, .project::after { display: none }
+    #work::before, #work::after, #writing::before, #writing::after, .project::before, .project::after { display: none }
     .project p { color: #50545a; margin: 44px 0 7px; font-size: 32px }
     .project h1 { font-size: 92px; margin-bottom: 40px }
     .project img {
@@ -49,6 +49,11 @@
       border-radius: 22px;
       box-shadow: 0 0 0 1px #15161912, 0 12px 60px #1516191c;
     }
+    #writing img { width: 736px; margin-top: -68px; z-index: -1; mask-image: linear-gradient(to right, transparent, black 15%, black 93%, transparent) }
+    #writing p { margin-top: 53px; margin-bottom: 7px }
+    #work { justify-content: center }
+    #work img { width: 248px; height: 248px; object-fit: cover; object-position: center 42%; border-radius: 50%; margin-bottom: 34px }
+    #work p { color: #50545a; font-size: 35px; margin: 17px 0 0; font-weight: 440 }
     #impasta { --tint: #03252a }
     #impasta img { width: 1510px; margin-top: -50px; margin-left: 72px }
     #node { --tint: #e5ece6 }
@@ -65,8 +70,14 @@
     </svg>
     <h1>Jake Randall</h1>
   </article>
-  <article id="work"><p>Jake Randall</p><h1>Work</h1></article>
-  <article id="writing"><p>Jake Randall</p><h1>Writing</h1></article>
+  <article id="work">
+    <img src="../public/assets/headshot-960.webp" alt="Jake Randall" />
+    <h1>Jake Randall</h1><p>Senior Associate, Sapphire Ventures</p>
+  </article>
+  <article id="writing">
+    <p>Jake Randall</p><h1>Writing</h1>
+    <img src="../public/assets/convergence.webp" alt="Convergence" />
+  </article>
   <article class="project" id="impasta">
     <img src="../public/assets/projects/impasta.webp" alt="Impasta" />
   </article>

@@ -29,7 +29,7 @@ export default async function ProjectPage({ params }) {
   const next = projects[(projects.indexOf(project) + 1) % projects.length]
   const { name, slug, url, action, story, alt, caption } = project
   return (
-    <article className="frame project-page">
+    <article className="frame project-page" data-project={slug}>
       <div className="project-head">
         <h1><ProjectMark project={project} />{name}</h1>
         {url.startsWith('/') ?

@@ -71,7 +71,7 @@ function Contact() {
   )
 }
 
-export function Header() {
+export function Header({ essays }) {
   const path = usePathname()
   const sentinel = useRef(null)
   const [stuck, setStuck] = useState(false)
@@ -98,7 +98,7 @@ export function Header() {
             )}
           </nav>
           <Contact />
-          <Search />
+          <Search essays={essays} />
         </div>
       </header>
     </>
