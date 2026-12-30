@@ -10,23 +10,12 @@ export const metadata = pageMetadata('/writing', 'Writing',
 
 export default async function Writing() {
   const { essays, source } = await getLibrary()
-  const debut = essays.find(essay => essay.title.startsWith('Convergence 1:'))
   const years = [...new Set(essays.map(essay => essay.date.slice(-4)))]
   return (
     <div className="frame interior writing" data-publication={source}>
       <StructuredData essays={essays} />
       <h1>Writing</h1>
       <p className="deck">I write about technology, investing, and public life on <a href={substack}>Convergence</a>.</p>
-      {debut && (
-        <a className="feature" href={debut.url} target="_blank" rel="noopener noreferrer">
-          <div>
-            <span>First essay <External /></span>
-            <h2>Why I started Convergence</h2>
-            <p>What do Michelangelo and a run club have to do with the future of AI?</p>
-          </div>
-          <img src="/assets/convergence.webp" loading="lazy" alt="" width="880" height="704" />
-        </a>
-      )}
       {years.map(year => (
         <section className="archive" key={year} aria-labelledby={'year-' + year}>
           <h2 className="section-title" id={'year-' + year}>{year}</h2>

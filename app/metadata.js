@@ -3,14 +3,16 @@ import { origin } from '../content/site'
 const previewAlts = {
   '/': 'A skier in red carving downhill into clouds.',
   '/work': 'Portrait of Jake Randall, senior associate at Sapphire Ventures.',
-  '/writing': 'A hand reaches toward three runners in an illustration for Convergence.',
+  '/writing': 'Writing by Jake Randall. A skier in red descends into clouds.',
 }
 
 // Fully specify each page. Messaging clients can read these tags without JavaScript.
 export function pageMetadata(path, title, description, project) {
   const fullTitle = path === '/' ? title : title + ' — Jake Randall'
+  const previewUrl = new URL('/assets/share-' + (project?.slug || path.slice(1) || 'home') + '.jpg', origin)
+  if (path === '/writing') previewUrl.searchParams.set('v', 'ski')
   const image = {
-    url: new URL('/assets/share-' + (project?.slug || path.slice(1) || 'home') + '.jpg', origin).href,
+    url: previewUrl.href,
     type: 'image/jpeg',
     width: 1200,
     height: 630,
